@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --color-primary: #1E40AF; /* blue-800 - Enterprise trust and technological depth */
+    --color-primary-foreground: #FFFFFF; /* white - Maximum contrast for accessibility */
+    
+    /* Secondary Colors */
+    --color-secondary: #475569; /* slate-600 - Professional sophistication */
+    --color-secondary-foreground: #FFFFFF; /* white - Clear contrast */
+    
+    /* Accent Colors */
+    --color-accent: #0EA5E9; /* sky-500 - Innovation highlights */
+    --color-accent-foreground: #FFFFFF; /* white - Optimal readability */
+    
+    /* Background Colors */
+    --color-background: #FFFFFF; /* white - Clean canvas */
+    --color-foreground: #0F172A; /* slate-900 - Maximum readability */
+    
+    /* Surface Colors */
+    --color-card: #F8FAFC; /* slate-50 - Subtle content separation */
+    --color-card-foreground: #0F172A; /* slate-900 - Clear text hierarchy */
+    --color-popover: #FFFFFF; /* white - Clean overlay background */
+    --color-popover-foreground: #0F172A; /* slate-900 - Readable overlay text */
+    
+    /* Muted Colors */
+    --color-muted: #F1F5F9; /* slate-100 - Subtle backgrounds */
+    --color-muted-foreground: #64748B; /* slate-500 - Secondary text */
+    
+    /* Border & Input */
+    --color-border: #E2E8F0; /* slate-200 - Subtle boundaries */
+    --color-input: #E2E8F0; /* slate-200 - Form field borders */
+    --color-ring: #1E40AF; /* blue-800 - Focus indicators */
+    
+    /* Semantic Colors */
+    --color-success: #059669; /* emerald-600 - Positive actions */
+    --color-success-foreground: #FFFFFF; /* white - Clear success text */
+    
+    --color-warning: #D97706; /* amber-600 - Important notices */
+    --color-warning-foreground: #FFFFFF; /* white - Warning text contrast */
+    
+    --color-error: #DC2626; /* red-600 - Error states */
+    --color-error-foreground: #FFFFFF; /* white - Error text clarity */
+    
+    --color-destructive: #DC2626; /* red-600 - Destructive actions */
+    --color-destructive-foreground: #FFFFFF; /* white - Destructive text */
+    
+    /* Brand Specific Colors */
+    --color-trust-builder: #6366F1; /* indigo-500 - Authority purple */
+    --color-trust-builder-foreground: #FFFFFF; /* white - Premium contrast */
+    
+    --color-conversion-accent: #F59E0B; /* amber-500 - CTA optimization */
+    --color-conversion-accent-foreground: #FFFFFF; /* white - Action clarity */
+    
+    /* Typography */
+    --font-headline: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'JetBrains Mono', monospace;
+    
+    /* Spacing */
+    --spacing-base: 8px;
+    --spacing-xs: 12px;
+    --spacing-sm: 24px;
+    --spacing-md: 48px;
+    --spacing-lg: 96px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --color-background: #0F172A; /* slate-900 - Dark canvas */
+    --color-foreground: #F8FAFC; /* slate-50 - Light text */
+    
+    --color-card: #1E293B; /* slate-800 - Dark card background */
+    --color-card-foreground: #F8FAFC; /* slate-50 - Light card text */
+    --color-popover: #1E293B; /* slate-800 - Dark popover */
+    --color-popover-foreground: #F8FAFC; /* slate-50 - Light popover text */
+    
+    --color-muted: #334155; /* slate-700 - Dark muted background */
+    --color-muted-foreground: #94A3B8; /* slate-400 - Muted text */
+    
+    --color-border: #334155; /* slate-700 - Dark borders */
+    --color-input: #334155; /* slate-700 - Dark input borders */
+    
+    --color-primary: #3B82F6; /* blue-500 - Brighter primary for dark mode */
+    --color-secondary: #64748B; /* slate-500 - Adjusted secondary */
+    --color-accent: #38BDF8; /* sky-400 - Brighter accent */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+  }
+
+  code, pre {
+    font-family: var(--font-accent);
+  }
+}
+
+@layer components {
+.header-container  {
+    @apply sticky top-0 z-50 w-full border-b border-border backdrop-blur;
+  }
+
+  .header-content {
+    @apply container flex h-16 items-center justify-between px-4;
+  }
+
+  .header-logo {
+    @apply flex items-center gap-2 font-semibold text-xl text-foreground transition-colors hover:text-primary;
+  }
+
+  .header-nav {
+    @apply hidden lg:flex items-center gap-6;
+  }
+
+  .header-nav-link {
+    @apply text-sm font-medium text-muted-foreground transition-colors hover:text-foreground;
+  }
+
+  .header-nav-link.active {
+    @apply text-foreground;
+  }
+
+  .header-actions {
+    @apply flex items-center gap-4;
+  }
+
+  .mobile-menu-button {
+    @apply lg:hidden fixed top-4 right-4 z-50 p-2 rounded-md hover:bg-muted transition-colors;
+  }
+.mobile-menu-overlay  {
+    @apply fixed inset-0 z-40 backdrop-blur-sm lg:hidden;
+  }
+
+  .mobile-menu {
+    @apply fixed top-0 right-0 z-50 h-full w-[280px] bg-background border-l border-border shadow-lg lg:hidden;
+  }
+
+  .mobile-menu-content {
+    @apply flex flex-col gap-4 p-6;
+  }
+
+  .mobile-menu-link {
+    @apply text-base font-medium text-foreground py-2 px-4 rounded-md hover:bg-muted transition-colors;
+  }
+
+  .mobile-menu-link.active {
+    @apply bg-muted;
+  }
+
+  .footer-container {
+    @apply w-full border-t border-border bg-card mt-auto;
+  }
+
+  .footer-content {
+    @apply container px-4 py-12;
+  }
+
+  .footer-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8;
+  }
+
+  .footer-section {
+    @apply flex flex-col gap-4;
+  }
+
+  .footer-title {
+    @apply font-semibold text-lg text-foreground;
+  }
+
+  .footer-links {
+    @apply flex flex-col gap-2;
+  }
+
+  .footer-link {
+    @apply text-sm text-muted-foreground hover:text-foreground transition-colors;
+  }
+
+  .footer-bottom {
+    @apply container px-4 py-6 border-t border-border;
+  }
+
+  .footer-bottom-content {
+    @apply flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground;
+  }
+
+  .main-content {
+    @apply min-h-screen pt-16;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .animation-slide-in {
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
